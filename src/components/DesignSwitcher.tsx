@@ -33,8 +33,8 @@ export function DesignSwitcher() {
   return (
     <div ref={wrap} className="relative">
       <button ref={button} type="button" aria-expanded={open} aria-controls={id} onClick={() => { setOpen((o) => !o); setStatus('') }}
-        className="press inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 text-[0.9375rem] font-semibold shadow-[0_0_0_1px_var(--line-strong)] hover-fine:bg-wash aria-expanded:shadow-[0_0_0_2px_var(--accent)]">
-        <Sliders className="size-[18px]" /> Design
+        className="press inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full bg-surface px-3 text-[0.9375rem] sm:px-4 font-semibold shadow-[0_0_0_1px_var(--line-strong)] hover-fine:bg-wash aria-expanded:shadow-[0_0_0_2px_var(--accent)]">
+        <Sliders className="size-[18px]" /> <span className="max-sm:sr-only">Design</span>
       </button>
       {open && (
         <div id={id} role="dialog" aria-label="Design settings"
