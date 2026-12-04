@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "@fontsource-variable/lexend/wght.css";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "./styles/tokens.css";
+
+/* 3. Component tokens (design-system skill) */
+:root {
+  --line-strong: color-mix(in srgb, var(--ink) 24%, transparent);
+  --wash: color-mix(in srgb, var(--ink) 5%, var(--surface));
+  --button-bg: var(--accent);
+  --button-fg: var(--on-accent);
+  --button-bg-hover: color-mix(in srgb, var(--accent) 86%, var(--hover-mix, black));
+  --figure-stroke: var(--figure);
+  --figure-arc: var(--band-3);
+  --focus-ring: var(--accent);
+  --shadow-soft: 0 1px 2px color-mix(in srgb, var(--shadow-ink) 8%, transparent), 0 12px 32px -16px color-mix(in srgb, var(--shadow-ink) 28%, transparent);
+  --shadow-pop: 0 18px 44px -18px color-mix(in srgb, var(--shadow-ink) 45%, transparent);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+[data-theme="night"] { --hover-mix: white; }
+
+/* Fonts: A = Lexend throughout; B = Bricolage Grotesque display + Lexend text */
+:root, [data-font="a"] { --font-display-stack: "Lexend Variable", system-ui, sans-serif; --display-weight: 600; --display-tracking: -0.025em; }
+[data-font="b"] { --font-display-stack: "Bricolage Grotesque Variable", system-ui, sans-serif; --display-weight: 750; --display-tracking: -0.035em; }
+:root { --font-text-stack: "Lexend Variable", system-ui, sans-serif; }
+[data-size="l"] { font-size: 118.75%; }
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-wash: var(--wash);
+  --color-field: var(--field);
+  --color-on-field: var(--on-field);
+  --color-band-1: var(--band-1);
+  --color-band-2: var(--band-2);
+  --color-band-3: var(--band-3);
+  --color-band-4: var(--band-4);
+  --color-band-5: var(--band-5);
+  --font-display: var(--font-display-stack);
+  --font-text: var(--font-text-stack);
+  --radius-chip: 6px;
+  --radius-control: 10px;
+  --radius-card: 18px;
+  --radius-panel: 28px;
+  --shadow-soft: var(--shadow-soft);
+  --shadow-pop: var(--shadow-pop);
+}
+
+@custom-variant hover-fine (@media (hover: hover) and (pointer: fine) { &:hover });
+
+@layer base {
+  html { background: var(--ground); color: var(--ink); font-family: var(--font-text-stack); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: color-mix(in srgb, var(--ink) 30%, transparent) transparent; accent-color: var(--accent); }
+  body { line-height: 1.55; }
+  h1, h2, h3 { font-family: var(--font-display-stack); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); text-wrap: balance; line-height: 1.08; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--ink); }
+  input, textarea { caret-color: var(--accent); }
+  a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+}
+html:not([data-motion="off"]) { @media (prefers-reduced-motion: no-preference) { transition: background-color 240ms ease, color 240ms ease; } }
+
+/* make-interfaces-feel-better: scale on press, named properties only */
+.press { transition-property: transform, background-color, color, box-shadow; transition-duration: 160ms; transition-timing-function: var(--ease-out); }
+.press:active { transform: scale(0.96); }
+[data-motion="off"] .press:active, [data-motion="reduced"] .press:active { transform: none; }
+
+.tabular { font-variant-numeric: tabular-nums; }
