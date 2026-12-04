@@ -1,3 +1,16 @@
+import { HashRouter, Route, Routes } from 'react-router-dom'
+import { Layout } from './components/Layout'
+import { Placeholder } from './pages/Placeholder'
+
 export default function App() {
-  return <main className="p-8"><h1 className="text-4xl">Mendwell</h1></main>
+  return (
+    <HashRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Placeholder title="Mendwell" />} />
+          <Route path="*" element={<Placeholder title="Page" />} />
+        </Route>
+      </Routes>
+    </HashRouter>
+  )
 }

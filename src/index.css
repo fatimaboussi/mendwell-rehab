@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source(".");
 @import "@fontsource-variable/lexend/wght.css";
 @import "@fontsource-variable/bricolage-grotesque/wght.css";
 @import "./styles/tokens.css";
@@ -53,7 +53,9 @@
   --shadow-pop: var(--shadow-pop);
 }
 
-@custom-variant hover-fine (@media (hover: hover) and (pointer: fine) { &:hover });
+@custom-variant hover-fine {
+  @media (hover: hover) and (pointer: fine) { &:hover { @slot; } }
+}
 
 @layer base {
   html { background: var(--ground); color: var(--ink); font-family: var(--font-text-stack); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
@@ -74,3 +76,10 @@ html:not([data-motion="off"]) { @media (prefers-reduced-motion: no-preference) {
 [data-motion="off"] .press:active, [data-motion="reduced"] .press:active { transform: none; }
 
 .tabular { font-variant-numeric: tabular-nums; }
+
+/* emil-design-eng: popovers grow from their trigger, never from scale(0) */
+.popover { transform-origin: top right; transition: opacity calc(180ms * var(--tempo)) var(--ease-out), transform calc(180ms * var(--tempo)) var(--ease-out);
+  @starting-style { opacity: 0; transform: scale(0.96) translateY(-4px); } }
+[data-motion="off"] .popover { transition: none; }
+[data-motion="reduced"] .popover { transition: opacity 150ms ease; @starting-style { opacity: 0; transform: none; } }
+@media (prefers-reduced-motion: reduce) { [data-motion="auto"] .popover { transition: opacity 150ms ease; @starting-style { opacity: 0; transform: none; } } }
