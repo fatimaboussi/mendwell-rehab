@@ -64,7 +64,7 @@ export function ChapterText({ index, headingLevel = 2 }: { index: number; headin
   const H = headingLevel === 2 ? 'h2' : 'h3'
   return (
     <div>
-      <p className="tabular text-sm font-semibold" style={{ color: `var(--band-${index + 1})` }}>Weeks {c.weeks[0]}–{c.weeks[1]}</p>
+      <p className="tabular inline-flex items-center gap-2 text-sm font-semibold"><span className="size-2.5 rounded-full" style={{ background: `var(--band-${index + 1})` }} aria-hidden />Weeks {c.weeks[0]}–{c.weeks[1]}</p>
       <H className="mt-2 text-[clamp(2rem,4vw,3.25rem)]">{c.title}</H>
       <p className="mt-4 max-w-[42ch] text-lg">{c.body}</p>
       <ul className="mt-5 grid gap-2">

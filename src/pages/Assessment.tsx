@@ -32,7 +32,7 @@ export function Assessment() {
     if (state === 'sending') return // ignore repeat clicks
     const errs = validateAssessment(v)
     setErrors(errs); setTouched({ name: true, email: true, programme: true, time: true, note: true })
-    if (Object.keys(errs).length) { requestAnimationFrame(() => summary.current?.focus()); return }
+    if (Object.keys(errs).length) { requestAnimationFrame(() => { summary.current?.focus({ preventScroll: true }); summary.current?.scrollIntoView({ block: 'start' }) }); return }
     setState('sending')
     window.setTimeout(() => setState('ready'), 700) // demo: nothing is sent
   }
@@ -63,7 +63,7 @@ export function Assessment() {
 
       <form noValidate onSubmit={submit} className="mt-10 grid gap-6 rounded-panel bg-surface p-6 shadow-[0_0_0_1px_var(--line)] sm:p-9" aria-busy={state === 'sending'}>
         {errList.length > 0 && (
-          <div ref={summary} tabIndex={-1} role="alert" className="rounded-card bg-wash p-5 outline-none ring-2 ring-[var(--band-2)]">
+          <div ref={summary} tabIndex={-1} role="alert" className="scroll-mt-28 rounded-card bg-wash p-5 outline-none ring-2 ring-[var(--band-2)]">
             <p className="font-semibold">Please check {errList.length === 1 ? '1 thing' : `${errList.length} things`}:</p>
             <ul className="mt-2 grid gap-1">{errList.map((k) => <li key={k}><a className="underline" href={`#${fid(k)}`} onClick={(e) => { e.preventDefault(); document.getElementById(fid(k))?.focus() }}>{errors[k]}</a></li>)}</ul>
           </div>

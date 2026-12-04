@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { journeyNote } from '../content/journey'
 import { src } from '../content/sources'
@@ -15,7 +16,12 @@ export function Journey() {
   useTitle('Your recovery journey')
   const { design } = useDesign()
   const { level } = useMotion()
-  const { render, note } = resolveStory(design.story, level, supportsScrollTimeline())
+  const [narrow, setNarrow] = useState(() => matchMedia('(max-width: 767px)').matches)
+  useEffect(() => {
+    const mq = matchMedia('(max-width: 767px)'); const on = () => setNarrow(mq.matches)
+    mq.addEventListener('change', on); return () => mq.removeEventListener('change', on)
+  }, [])
+  const { render, note } = resolveStory(design.story, level, supportsScrollTimeline(), narrow)
   const skip = () => { const el = document.getElementById('after-story'); el?.scrollIntoView({ block: 'start' }); el?.focus() }
 
   return (

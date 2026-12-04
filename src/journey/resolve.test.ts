@@ -28,3 +28,12 @@ describe('chapterAt', () => {
     expect(chapterAt(1, 5)).toEqual({ index: 4, morph: 0 }) // the last chapter holds
   })
 })
+
+describe('resolveStory on narrow screens', () => {
+  it('uses chapters for the pinned scene on small screens, where the pin cannot fit the text', () => {
+    expect(resolveStory('scroll', 'full', true, true)).toEqual({ render: 'chapters', note: 'On small screens the story shows as chapters, so no text is cut off.' })
+  })
+  it('keeps native CSS on small screens, since it does not pin', () => {
+    expect(resolveStory('css', 'full', true, true)).toEqual({ render: 'css' })
+  })
+})

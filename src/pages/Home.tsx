@@ -53,7 +53,7 @@ export function Home() {
             {chapters.map((c, i) => (
               <li key={c.id} className="flex flex-col items-center gap-2 text-center">
                 <Figure pose={poses[c.pose]} className="w-full max-w-36" />
-                <span className="tabular text-sm font-semibold" style={{ color: `var(--band-${i + 1})` }}>Weeks {c.weeks[0]}–{c.weeks[1]}</span>
+                <span className="tabular inline-flex items-center gap-1.5 text-sm font-semibold"><span className="size-2.5 rounded-full" style={{ background: `var(--band-${i + 1})` }} aria-hidden />Weeks {c.weeks[0]}–{c.weeks[1]}</span>
                 <span className="text-sm">{c.title}</span>
               </li>
             ))}

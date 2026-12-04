@@ -25,7 +25,7 @@ export function Layout() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link to="/" className="press flex min-h-11 items-center gap-2.5 rounded-full pe-2">
             <Mark className="size-9" />
-            <span className="grid leading-none"><span className="font-display text-xl">Mendwell</span><span className="whitespace-nowrap text-[0.6875rem] font-medium text-ink-muted">Rehabilitation Centre · demo</span></span>
+            <span className="grid leading-none"><span className="font-display text-xl">Mendwell</span><span className="whitespace-nowrap text-[0.6875rem] font-medium text-ink-muted max-[379px]:hidden">Rehabilitation Centre · demo</span></span>
           </Link>
           <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex items-center gap-0.5">

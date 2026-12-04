@@ -1,9 +1,10 @@
 import type { Motion, StoryStyle } from '../design/store'
 
-export function resolveStory(style: StoryStyle, motion: Exclude<Motion, 'auto'>, supportsCss: boolean): { render: StoryStyle; note?: string } {
+export function resolveStory(style: StoryStyle, motion: Exclude<Motion, 'auto'>, supportsCss: boolean, narrow = false): { render: StoryStyle; note?: string } {
   if (style !== 'chapters' && motion !== 'full') {
     return { render: 'chapters', note: motion === 'off' ? 'Motion is off, so the story shows as still chapters.' : 'Motion is reduced, so the story shows as chapters.' }
   }
+  if (style === 'scroll' && narrow) return { render: 'chapters', note: 'On small screens the story shows as chapters, so no text is cut off.' }
   if (style === 'css' && !supportsCss) return { render: 'chapters', note: 'Your browser doesn’t support CSS scroll animations yet, so you’re seeing chapters.' }
   return { render: style }
 }
