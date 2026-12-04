@@ -6,7 +6,7 @@ A fictional rehabilitation centre website: a design and animation showcase. Not 
 
 ## What's inside
 - **Recovery journey:** a 12-week knee-surgery story in three story styles: GSAP scroll scene, native CSS scroll timelines, and chapters.
-- **Design button:** 6 themes (Calm, Energetic, Outdoor walk, Gym floor, High contrast, Night), 2 fonts, 2 text sizes, and motion (Match device / Full / Reduced / Off).
+- **Design button:** 10 themes: light (Calm, Energetic, Outdoor walk, Gym floor, High contrast) and dark (Night, Deep water, Graphite, Heat lamp, High contrast dark), 2 fonts, 2 text sizes, and motion (Match device / Full / Reduced / Off).
 - Programmes, team (filterable), facilities (zooming floor plan), animated exercise demos, and an assessment form (demo, sends nothing).
 
 ## Run it

@@ -40,20 +40,22 @@ export function DesignSwitcher() {
         <div id={id} role="dialog" aria-label="Design settings"
           className="popover absolute end-0 top-[calc(100%+10px)] z-50 max-h-[calc(100dvh-6rem)] w-[min(26rem,calc(100vw-1.5rem))] overflow-y-auto rounded-[24px] bg-surface p-2.5 text-ink shadow-pop ring-1 ring-line">
           <p className="px-2 pb-1 pt-1.5 font-display text-lg">Design</p>
-          <Group legend="Theme" cols={2}>
-            {themeOrder.map((t) => {
-              const c = themes[t].colors
-              return (
-                <Option key={t} name="theme" value={t} checked={design.theme === t} onChange={() => choose({ theme: t })} stacked>
-                  <span className="flex h-7 w-full overflow-hidden rounded-[10px] shadow-[inset_0_0_0_1px_var(--line-strong)]" aria-hidden>
-                    <i className="flex-[2]" style={{ background: c.ground }} /><i className="flex-1" style={{ background: c.field ?? c.accent }} />
-                    {c.bands.slice(0, 3).map((b) => <i key={b} className="flex-[0.5]" style={{ background: b }} />)}
-                  </span>
-                  <span className="grid leading-tight"><b className="text-[0.9375rem] font-semibold">{themes[t].name}</b><small className="text-[0.8125rem] text-ink-muted">{themes[t].note}</small></span>
-                </Option>
-              )
-            })}
-          </Group>
+          {([['Light themes', false], ['Dark themes', true]] as const).map(([legend, dark]) => (
+            <Group key={legend} legend={legend} cols={2}>
+              {themeOrder.filter((t) => themes[t].dark === dark).map((t) => {
+                const c = themes[t].colors
+                return (
+                  <Option key={t} name="theme" value={t} checked={design.theme === t} onChange={() => choose({ theme: t })} stacked>
+                    <span className="flex h-7 w-full overflow-hidden rounded-[10px] shadow-[inset_0_0_0_1px_var(--line-strong)]" aria-hidden>
+                      <i className="flex-[2]" style={{ background: c.ground }} /><i className="flex-1" style={{ background: c.field ?? c.accent }} />
+                      {c.bands.slice(0, 3).map((b) => <i key={b} className="flex-[0.5]" style={{ background: b }} />)}
+                    </span>
+                    <span className="grid leading-tight"><b className="text-[0.9375rem] font-semibold">{themes[t].name}</b><small className="text-[0.8125rem] text-ink-muted">{themes[t].note}</small></span>
+                  </Option>
+                )
+              })}
+            </Group>
+          ))}
           <Group legend="Font" cols={2}>
             {fonts.map((f) => (
               <Option key={f.value} name="font" value={f.value} checked={design.font === f.value} onChange={() => choose({ font: f.value })} stacked>

@@ -77,19 +77,81 @@
   --p-contrast-band-4: #0A3D91;
   --p-contrast-band-5: #000000;
   /* Night: The pool after dark */
-  --p-night-ground: #0E1519;
-  --p-night-surface: #162026;
+  --p-night-ground: #070B0E;
+  --p-night-surface: #10181D;
   --p-night-ink: #EAF1F2;
   --p-night-ink-muted: #A3B4B8;
   --p-night-accent: #7CC6D6;
   --p-night-on-accent: #0B2229;
-  --p-night-line: #2A3A41;
+  --p-night-line: #22313A;
   --p-night-figure: #EAF1F2;
   --p-night-band-1: #E6C449;
   --p-night-band-2: #F07C6C;
   --p-night-band-3: #6FCB8B;
   --p-night-band-4: #7FA8F0;
   --p-night-band-5: #C9D2D6;
+  /* Deep water: The deep end of the pool */
+  --p-deep-water-ground: #061B24;
+  --p-deep-water-surface: #0B2833;
+  --p-deep-water-ink: #E6F4F6;
+  --p-deep-water-ink-muted: #9DC0C8;
+  --p-deep-water-accent: #5FD4E0;
+  --p-deep-water-on-accent: #04222B;
+  --p-deep-water-line: #174452;
+  --p-deep-water-figure: #E6F4F6;
+  --p-deep-water-band-1: #E9CB5A;
+  --p-deep-water-band-2: #F38C7A;
+  --p-deep-water-band-3: #7AD59A;
+  --p-deep-water-band-4: #86B5F5;
+  --p-deep-water-band-5: #D2E4E8;
+  --p-deep-water-field: #0F4A5C;
+  --p-deep-water-on-field: #E6F4F6;
+  /* Graphite: Gym floor after hours */
+  --p-graphite-ground: #111214;
+  --p-graphite-surface: #1A1C1F;
+  --p-graphite-ink: #F1F1EE;
+  --p-graphite-ink-muted: #B3B5B0;
+  --p-graphite-accent: #F2C230;
+  --p-graphite-on-accent: #16181B;
+  --p-graphite-line: #2C2F33;
+  --p-graphite-figure: #F1F1EE;
+  --p-graphite-band-1: #F2C230;
+  --p-graphite-band-2: #F0816F;
+  --p-graphite-band-3: #74C98F;
+  --p-graphite-band-4: #8DB2F2;
+  --p-graphite-band-5: #D9DAD6;
+  --p-graphite-field: #F2C230;
+  --p-graphite-on-field: #16181B;
+  /* Heat lamp: Warm infrared glow */
+  --p-heat-lamp-ground: #1A100C;
+  --p-heat-lamp-surface: #241712;
+  --p-heat-lamp-ink: #F7EDE6;
+  --p-heat-lamp-ink-muted: #C9B3A6;
+  --p-heat-lamp-accent: #FFB15C;
+  --p-heat-lamp-on-accent: #2A1608;
+  --p-heat-lamp-line: #3D2A21;
+  --p-heat-lamp-figure: #F7EDE6;
+  --p-heat-lamp-band-1: #F2CB52;
+  --p-heat-lamp-band-2: #FF8F73;
+  --p-heat-lamp-band-3: #86D19C;
+  --p-heat-lamp-band-4: #93B8F2;
+  --p-heat-lamp-band-5: #E8DCD3;
+  --p-heat-lamp-field: #5A2A14;
+  --p-heat-lamp-on-field: #FFE9D6;
+  /* High contrast dark: White on black, AAA */
+  --p-contrast-dark-ground: #000000;
+  --p-contrast-dark-surface: #000000;
+  --p-contrast-dark-ink: #FFFFFF;
+  --p-contrast-dark-ink-muted: #E0E0E0;
+  --p-contrast-dark-accent: #9CC3FF;
+  --p-contrast-dark-on-accent: #000000;
+  --p-contrast-dark-line: #FFFFFF;
+  --p-contrast-dark-figure: #FFFFFF;
+  --p-contrast-dark-band-1: #FFD84D;
+  --p-contrast-dark-band-2: #FF8A7A;
+  --p-contrast-dark-band-3: #7EE2A0;
+  --p-contrast-dark-band-4: #9CC3FF;
+  --p-contrast-dark-band-5: #FFFFFF;
 }
 
 /* 2. Semantic, per theme */
@@ -197,6 +259,7 @@
   color-scheme: dark;
   --tempo: 1.15;
   --shadow-ink: #000000;
+  --hover-mix: white;
   --ground: var(--p-night-ground);
   --surface: var(--p-night-surface);
   --ink: var(--p-night-ink);
@@ -210,6 +273,90 @@
   --band-3: var(--p-night-band-3);
   --band-4: var(--p-night-band-4);
   --band-5: var(--p-night-band-5);
+  --field: var(--surface);
+  --on-field: var(--ink);
+}
+[data-theme="deep-water"] {
+  color-scheme: dark;
+  --tempo: 1.1;
+  --shadow-ink: #000000;
+  --hover-mix: white;
+  --ground: var(--p-deep-water-ground);
+  --surface: var(--p-deep-water-surface);
+  --ink: var(--p-deep-water-ink);
+  --ink-muted: var(--p-deep-water-ink-muted);
+  --accent: var(--p-deep-water-accent);
+  --on-accent: var(--p-deep-water-on-accent);
+  --line: var(--p-deep-water-line);
+  --figure: var(--p-deep-water-figure);
+  --band-1: var(--p-deep-water-band-1);
+  --band-2: var(--p-deep-water-band-2);
+  --band-3: var(--p-deep-water-band-3);
+  --band-4: var(--p-deep-water-band-4);
+  --band-5: var(--p-deep-water-band-5);
+  --field: var(--p-deep-water-field);
+  --on-field: var(--p-deep-water-on-field);
+}
+[data-theme="graphite"] {
+  color-scheme: dark;
+  --tempo: 0.85;
+  --shadow-ink: #000000;
+  --hover-mix: white;
+  --ground: var(--p-graphite-ground);
+  --surface: var(--p-graphite-surface);
+  --ink: var(--p-graphite-ink);
+  --ink-muted: var(--p-graphite-ink-muted);
+  --accent: var(--p-graphite-accent);
+  --on-accent: var(--p-graphite-on-accent);
+  --line: var(--p-graphite-line);
+  --figure: var(--p-graphite-figure);
+  --band-1: var(--p-graphite-band-1);
+  --band-2: var(--p-graphite-band-2);
+  --band-3: var(--p-graphite-band-3);
+  --band-4: var(--p-graphite-band-4);
+  --band-5: var(--p-graphite-band-5);
+  --field: var(--p-graphite-field);
+  --on-field: var(--p-graphite-on-field);
+}
+[data-theme="heat-lamp"] {
+  color-scheme: dark;
+  --tempo: 1.15;
+  --shadow-ink: #000000;
+  --hover-mix: white;
+  --ground: var(--p-heat-lamp-ground);
+  --surface: var(--p-heat-lamp-surface);
+  --ink: var(--p-heat-lamp-ink);
+  --ink-muted: var(--p-heat-lamp-ink-muted);
+  --accent: var(--p-heat-lamp-accent);
+  --on-accent: var(--p-heat-lamp-on-accent);
+  --line: var(--p-heat-lamp-line);
+  --figure: var(--p-heat-lamp-figure);
+  --band-1: var(--p-heat-lamp-band-1);
+  --band-2: var(--p-heat-lamp-band-2);
+  --band-3: var(--p-heat-lamp-band-3);
+  --band-4: var(--p-heat-lamp-band-4);
+  --band-5: var(--p-heat-lamp-band-5);
+  --field: var(--p-heat-lamp-field);
+  --on-field: var(--p-heat-lamp-on-field);
+}
+[data-theme="contrast-dark"] {
+  color-scheme: dark;
+  --tempo: 1;
+  --shadow-ink: #000000;
+  --hover-mix: white;
+  --ground: var(--p-contrast-dark-ground);
+  --surface: var(--p-contrast-dark-surface);
+  --ink: var(--p-contrast-dark-ink);
+  --ink-muted: var(--p-contrast-dark-ink-muted);
+  --accent: var(--p-contrast-dark-accent);
+  --on-accent: var(--p-contrast-dark-on-accent);
+  --line: var(--p-contrast-dark-line);
+  --figure: var(--p-contrast-dark-figure);
+  --band-1: var(--p-contrast-dark-band-1);
+  --band-2: var(--p-contrast-dark-band-2);
+  --band-3: var(--p-contrast-dark-band-3);
+  --band-4: var(--p-contrast-dark-band-4);
+  --band-5: var(--p-contrast-dark-band-5);
   --field: var(--surface);
   --on-field: var(--ink);
 }

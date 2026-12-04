@@ -30,11 +30,12 @@ describe('parseDesign', () => {
 })
 
 describe('themes', () => {
-  it('has six themes', () => {
-    expect(Object.keys(themes).sort()).toEqual(['calm', 'contrast', 'energetic', 'gym', 'night', 'outdoor'])
+  it('has ten themes, five of them dark', () => {
+    expect(Object.keys(themes).sort()).toEqual(['calm', 'contrast', 'contrast-dark', 'deep-water', 'energetic', 'graphite', 'gym', 'heat-lamp', 'night', 'outdoor'])
+    expect(Object.values(themes).filter((t) => t.dark)).toHaveLength(5)
   })
   it.each(Object.entries(themes))('%s passes WCAG contrast', (name, t) => {
-    const failing = checkTheme(t.colors, name === 'contrast' ? 7 : 4.5).filter((r) => !r.pass)
+    const failing = checkTheme(t.colors, name.startsWith('contrast') ? 7 : 4.5).filter((r) => !r.pass)
     expect(failing).toEqual([])
   })
 })

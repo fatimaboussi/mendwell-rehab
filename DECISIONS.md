@@ -11,3 +11,4 @@
 | 7 | v1 journey: after knee surgery, 12 weeks | My call: walking reads universally and fits two programmes |
 | 8 | Build to docs/, Pages from main /docs, only the main branch | Your rule: no branches; docs/ keeps source and build apart |
 | 9 | Interview via superpowers:brainstorming; builder check done by me, not a subagent | Session rule: no subagents unless you ask |
+| 21 | Night made darker (ground #070B0E); four dark themes added: Deep water, Graphite, Heat lamp, High contrast dark; panel groups Light / Dark | You asked for darker and more themes. All measured (lowest text 7.91:1, AAA for High contrast dark); axe clean in all 10 themes |
