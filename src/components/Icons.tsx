@@ -19,3 +19,4 @@ export const Mark = (p: P) => (
     <path d="M16.5 11.5 15 18l-4 6M15 18l3.5 3 1.5 4.5M16 13.5l4 3M16 13.5l-4.5 2.5" fill="none" stroke="var(--on-accent)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 )
+export const Info = (p: P) => <svg {...base(p)}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.5v.01" /></svg>

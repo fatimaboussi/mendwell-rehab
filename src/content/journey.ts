@@ -16,7 +16,7 @@ export const chapters: Chapter[] = [
   { id: 'strength', weeks: [7, 9], title: 'Build strength', pose: 'walk-b', kneeBend: 105, progress: 74, source: src.knee,
     body: 'Some people walk without an aid from around six weeks, if they feel ready. Strength and balance work becomes the focus.',
     milestones: ['Walking without an aid', 'Step-ups and sit-to-stands', 'Longer walks outside'] },
-  { id: 'life', weeks: [10, 12], title: 'Back to everyday life', pose: 'stairs-b', kneeBend: 115, progress: 92, source: src.knee,
+  { id: 'life', weeks: [10, 12], title: 'Back to everyday life', pose: 'stairs-a', kneeBend: 115, progress: 92, source: src.knee,
     body: 'Many people return to work between 6 and 12 weeks, depending on the job. Full recovery can take several months or longer.',
     milestones: ['Stairs with confidence', 'Back to work, if the job allows', 'Heavy lifting waits about 3 months'] },
 ]

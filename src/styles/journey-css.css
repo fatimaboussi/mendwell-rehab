@@ -1,0 +1,23 @@
+/* Story style B: CSS scroll-driven animations (only loaded where supported, see resolve.ts). */
+.css-scene { timeline-scope: --c0, --c1, --c2, --c3, --c4; }
+.css-ch-0 { view-timeline-name: --c0; }
+.css-layer-0 { animation: css-layer linear both; animation-timeline: --c0; animation-range: cover 0% cover 100%; }
+.css-bar-0 { animation: css-grow linear both; animation-timeline: --c0; animation-range: entry 60% cover 50%; }
+.css-ch-1 { view-timeline-name: --c1; }
+.css-layer-1 { animation: css-layer linear both; animation-timeline: --c1; animation-range: cover 0% cover 100%; }
+.css-bar-1 { animation: css-grow linear both; animation-timeline: --c1; animation-range: entry 60% cover 50%; }
+.css-ch-2 { view-timeline-name: --c2; }
+.css-layer-2 { animation: css-layer linear both; animation-timeline: --c2; animation-range: cover 0% cover 100%; }
+.css-bar-2 { animation: css-grow linear both; animation-timeline: --c2; animation-range: entry 60% cover 50%; }
+.css-ch-3 { view-timeline-name: --c3; }
+.css-layer-3 { animation: css-layer linear both; animation-timeline: --c3; animation-range: cover 0% cover 100%; }
+.css-bar-3 { animation: css-grow linear both; animation-timeline: --c3; animation-range: entry 60% cover 50%; }
+.css-ch-4 { view-timeline-name: --c4; }
+.css-layer-4 { animation: css-layer linear both; animation-timeline: --c4; animation-range: cover 0% cover 100%; }
+.css-bar-4 { animation: css-grow linear both; animation-timeline: --c4; animation-range: entry 60% cover 50%; }
+/* first and last layers stay visible at the very top and bottom of the story */
+.css-layer-0 { animation-name: css-layer-first; } .css-layer-4 { animation-name: css-layer-last; }
+@keyframes css-layer { 0%, 30% { opacity: 0; transform: scale(0.97); } 42%, 58% { opacity: 1; transform: none; } 70%, 100% { opacity: 0; transform: scale(0.97); } }
+@keyframes css-layer-first { 0%, 58% { opacity: 1; transform: none; } 70%, 100% { opacity: 0; transform: scale(0.97); } }
+@keyframes css-layer-last { 0%, 30% { opacity: 0; transform: scale(0.97); } 42%, 100% { opacity: 1; transform: none; } }
+@keyframes css-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }

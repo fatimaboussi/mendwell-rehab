@@ -83,3 +83,8 @@ html:not([data-motion="off"]) { @media (prefers-reduced-motion: no-preference) {
 [data-motion="off"] .popover { transition: none; }
 [data-motion="reduced"] .popover { transition: opacity 150ms ease; @starting-style { opacity: 0; transform: none; } }
 @media (prefers-reduced-motion: reduce) { [data-motion="auto"] .popover { transition: opacity 150ms ease; @starting-style { opacity: 0; transform: none; } } }
+
+/* Story chapter text: swaps fade only. Text never moves while being read. */
+.swap { animation: swap-in calc(320ms * var(--tempo)) var(--ease-out) both; }
+@keyframes swap-in { from { opacity: 0; } }
+[data-motion="off"] .swap { animation: none; }
