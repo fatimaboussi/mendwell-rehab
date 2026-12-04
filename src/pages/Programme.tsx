@@ -53,7 +53,7 @@ export function Programme() {
 
       <div className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-panel bg-field p-8 text-on-field shadow-[0_0_0_1px_var(--line)]">
         <p className="font-display text-2xl">Not sure this is the right programme?</p>
-        <Link to={`/assessment?programme=${p.slug}`} className={btn.primary}>Request an assessment <Arrow className="size-4" /></Link>
+        <Link to={`/assessment?programme=${p.slug}`} className={btn.fieldPrimary}>Request an assessment <Arrow className="size-4" /></Link>
       </div>
       <div className="mt-6"><Sources sources={p.sources} /></div>
     </article>

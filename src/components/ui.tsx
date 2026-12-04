@@ -5,7 +5,9 @@ import { External } from './Icons'
 export const btn = {
   primary: 'press inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--button-bg)] px-6 font-semibold text-[var(--button-fg)] shadow-soft hover-fine:bg-[var(--button-bg-hover)]',
   secondary: 'press inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 font-semibold text-ink shadow-[0_0_0_1.5px_var(--line-strong)] hover-fine:bg-wash',
-  onField: 'press inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--on-field)] px-6 font-semibold text-[var(--field)] hover-fine:opacity-90',
+  /** Buttons that sit on the theme's colour panel (bg-field): always the panel's own text colour pair */
+  fieldPrimary: 'press inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-on-field px-6 font-semibold text-field shadow-soft hover-fine:opacity-90',
+  fieldSecondary: 'press inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 font-semibold text-on-field shadow-[0_0_0_1.5px_var(--on-field)] hover-fine:bg-on-field/10',
 }
 
 export function PageHeader({ title, lead, children }: { title: string; lead?: string; children?: ReactNode }) {

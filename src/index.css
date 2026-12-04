@@ -88,3 +88,19 @@ html:not([data-motion="off"]) { @media (prefers-reduced-motion: no-preference) {
 .swap { animation: swap-in calc(320ms * var(--tempo)) var(--ease-out) both; }
 @keyframes swap-in { from { opacity: 0; } }
 [data-motion="off"] .swap { animation: none; }
+
+/* Home hero: strokes draw in order head → trunk → near limbs → far limbs (animate skill: explanation/delight, once per visit) */
+.draw-in :is(polyline, circle) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw calc(520ms * var(--tempo)) var(--ease-out) forwards; }
+.draw-in .d0 { animation-delay: 0ms; }
+.draw-in .d1 { animation-delay: calc(110ms * var(--tempo)); }
+.draw-in .d2 { animation-delay: calc(190ms * var(--tempo)); }
+.draw-in .d3 :is(polyline) { animation-delay: calc(250ms * var(--tempo)); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Floor plan zoom: moving on screen → strong ease-in-out; interruptible transition */
+.plan-zoom { transform-box: view-box; transform-origin: 0 0; transition: transform calc(480ms * var(--tempo)) var(--ease-in-out); }
+.plan-room { transition: fill calc(200ms * var(--tempo)) ease, stroke calc(200ms * var(--tempo)) ease; }
+[data-motion="off"] :is(.plan-zoom, .plan-room) { transition: none; }
+[data-motion="reduced"] .plan-zoom { transition: none; }
+@media (prefers-reduced-motion: reduce) { [data-motion="auto"] .plan-zoom { transition: none; } [data-motion="auto"] .draw-in :is(polyline, circle) { animation: none; stroke-dashoffset: 0; } }
+[data-motion="off"] .draw-in :is(polyline, circle), [data-motion="reduced"] .draw-in :is(polyline, circle) { animation: none; stroke-dashoffset: 0; }

@@ -19,8 +19,8 @@ export function Home() {
             <h1 className="max-w-[12ch] text-[clamp(2.75rem,7vw,5.75rem)] leading-[0.98]">Recovery, one movement at a time.</h1>
             <p className="max-w-[44ch] text-lg opacity-85">Rehabilitation for sports injuries, life after surgery, back and neck pain, and stroke. Built around what you want to get back to.</p>
             <div className="flex flex-wrap gap-3">
-              <Link to="/journey" className={btn.primary}>See a recovery journey <Arrow className="size-4" /></Link>
-              <Link to="/assessment" className={btn.secondary}>Request an assessment</Link>
+              <Link to="/journey" className={btn.fieldPrimary}>See a recovery journey <Arrow className="size-4" /></Link>
+              <Link to="/assessment" className={btn.fieldSecondary}>Request an assessment</Link>
             </div>
           </div>
           <HomeHero />

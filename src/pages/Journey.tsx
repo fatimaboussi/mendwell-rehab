@@ -43,7 +43,7 @@ export function Journey() {
             <h2 id="after-h" className="text-[clamp(1.75rem,3.5vw,2.75rem)]">Every journey is different. Yours starts with a conversation.</h2>
             <p className="mt-3 max-w-[48ch] opacity-85">Full recovery from a knee replacement can take several months or longer. A therapist helps you set the pace.</p>
           </div>
-          <div className="flex flex-wrap gap-3 md:justify-end"><Link to="/assessment?programme=after-surgery" className={btn.primary}>Request an assessment <Arrow className="size-4" /></Link></div>
+          <div className="flex flex-wrap gap-3 md:justify-end"><Link to="/assessment?programme=after-surgery" className={btn.fieldPrimary}>Request an assessment <Arrow className="size-4" /></Link></div>
         </div>
         <div className="mt-6"><Sources sources={[src.knee]} /></div>
       </section>

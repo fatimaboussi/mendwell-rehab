@@ -32,14 +32,14 @@ export const Figure = forwardRef<SVGSVGElement, Props>(function Figure({ pose, k
         <line x1={VIEW.hipX + 50} y1={VIEW.floorY - 150} x2={VIEW.hipX + 96} y2={VIEW.floorY - 150} />
       </g>
       <rect opacity={pose.step} x={s.B.ankle.x - 16} y={stepTop + 3} width={L.foot + 40} height={Math.max(0, VIEW.floorY - stepTop)} rx="3" strokeWidth="3.5" stroke="var(--ink-muted)" />
-      <g opacity="0.42">
-        <polyline points={pts(s.hip, s.B.knee, s.B.ankle, s.B.toe)} />
-        <polyline points={pts(s.shoulder, s.elbowB, s.handB)} />
+      <g opacity="0.42" className="d3">
+        <polyline pathLength={1} points={pts(s.hip, s.B.knee, s.B.ankle, s.B.toe)} />
+        <polyline pathLength={1} points={pts(s.shoulder, s.elbowB, s.handB)} />
       </g>
-      <polyline points={pts(s.hip, s.shoulder)} />
-      <circle cx={s.head.x} cy={s.head.y} r={L.head} />
-      <polyline points={pts(s.hip, s.A.knee, s.A.ankle, s.A.toe)} />
-      <polyline points={pts(s.shoulder, s.elbowA, s.handA)} />
+      <polyline pathLength={1} className="d1" points={pts(s.hip, s.shoulder)} />
+      <circle pathLength={1} className="d0" cx={s.head.x} cy={s.head.y} r={L.head} />
+      <polyline pathLength={1} className="d2" points={pts(s.hip, s.A.knee, s.A.ankle, s.A.toe)} />
+      <polyline pathLength={1} className="d2" points={pts(s.shoulder, s.elbowA, s.handA)} />
       {pose.crutch && <line x1={s.handA.x} y1={s.handA.y - 18} x2={s.handA.x + 10} y2={VIEW.floorY} strokeWidth="3.5" stroke="var(--ink-muted)" />}
       {arc && (
         <g className="knee-arc">
