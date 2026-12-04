@@ -12,3 +12,7 @@
 | Design panel | CSS transition + `@starting-style` | Feedback, grows from trigger | 180 ms × tempo | Reduced: fade; Off: none |
 | Buttons | CSS `scale(0.96)` on press | Feedback | 160 ms | None |
 | Theme change | CSS colour transition on `html` | Prevent a jarring change | 240 ms | Off: none |
+| Whole site | Lenis smooth scroll on GSAP's ticker, synced to ScrollTrigger | Makes every scroll animation feel continuous | lerp 0.11 | Native scrolling |
+| Headings (home, journey) | GSAP SplitText, masked lines | Draw the eye once, before reading | 0.9 s × tempo, 80 ms stagger, once | Static |
+| Journey: the road | GSAP ScrollTrigger pin + scrub; path stroke + figure walking along it | Explanation: the 12-week path | Follows scroll (≈180% viewport) | Whole path shown, figure at the end |
+| Journey stages, home programmes | GSAP ScrollTrigger horizontal pin (ease none) | Show five stages / four programmes side by side | Follows scroll | Vertical stack (also below 768px) |

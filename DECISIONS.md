@@ -12,3 +12,5 @@
 | 8 | Build to docs/, Pages from main /docs, only the main branch | Your rule: no branches; docs/ keeps source and build apart |
 | 9 | Interview via superpowers:brainstorming; builder check done by me, not a subagent | Session rule: no subagents unless you ask |
 | 21 | Night made darker (ground #070B0E); four dark themes added: Deep water, Graphite, Heat lamp, High contrast dark; panel groups Light / Dark | You asked for darker and more themes. All measured (lowest text 7.91:1, AAA for High contrast dark); axe clean in all 10 themes |
+| 22 | New palette set from web research: Sage (default), Linen, Soft teal, High contrast, Forest night, Midnight teal, High contrast dark; loud/red themes removed | Research (Dec 2026): warm off-whites, sage/muted greens, soft teal, strong text; red reads as alarm in medical design. A test now blocks red as a main colour |
+| 23 | Motion upgrade from award-winning health sites: Lenis smooth scroll, SplitText heading reveals, scroll-drawn walking path, pinned horizontal rails | You asked for more impressive animation; all respect Reduced/Off and fall back below 768px |

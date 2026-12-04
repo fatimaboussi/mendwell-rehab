@@ -15,7 +15,7 @@ export function tokensCss(): string {
   }
   out.push('}', '', '/* 2. Semantic, per theme */')
   for (const [name, t] of Object.entries(themes) as [Theme, (typeof themes)[Theme]][]) {
-    out.push(`${name === 'calm' ? ':root, ' : ''}[data-theme="${name}"] {`)
+    out.push(`${name === 'sage' ? ':root, ' : ''}[data-theme="${name}"] {`)
     out.push(`  color-scheme: ${t.dark ? 'dark' : 'light'};`, `  --tempo: ${t.tempo};`, `  --shadow-ink: ${t.dark ? '#000000' : `var(--p-${name}-ink)`};`, ...(t.dark ? ['  --hover-mix: white;'] : []))
     for (const k of keys) out.push(`  --${kebab(k)}: var(--p-${name}-${kebab(k)});`)
     for (let i = 1; i <= 5; i++) out.push(`  --band-${i}: var(--p-${name}-band-${i});`)

@@ -21,18 +21,24 @@ describe('parseDesign', () => {
     expect(parseDesign('{not json')).toEqual(DEFAULT_DESIGN)
   })
   it('keeps valid values and drops unknown ones', () => {
-    expect(parseDesign(JSON.stringify({ theme: 'night', font: 'zzz', motion: 'off' })))
-      .toEqual({ ...DEFAULT_DESIGN, theme: 'night', motion: 'off' })
+    expect(parseDesign(JSON.stringify({ theme: 'forest-night', font: 'zzz', motion: 'off' })))
+      .toEqual({ ...DEFAULT_DESIGN, theme: 'forest-night', motion: 'off' })
   })
-  it('defaults are calm, font a, standard size, auto motion, scroll story', () => {
-    expect(DEFAULT_DESIGN).toEqual({ theme: 'calm', font: 'a', size: 'm', motion: 'auto', story: 'scroll' })
+  it('defaults are sage, font a, standard size, auto motion, scroll story', () => {
+    expect(DEFAULT_DESIGN).toEqual({ theme: 'sage', font: 'a', size: 'm', motion: 'auto', story: 'scroll' })
   })
 })
 
 describe('themes', () => {
-  it('has ten themes, five of them dark', () => {
-    expect(Object.keys(themes).sort()).toEqual(['calm', 'contrast', 'contrast-dark', 'deep-water', 'energetic', 'graphite', 'gym', 'heat-lamp', 'night', 'outdoor'])
-    expect(Object.values(themes).filter((t) => t.dark)).toHaveLength(5)
+  it('has a curated set of seven themes, three of them dark', () => {
+    expect(Object.keys(themes).sort()).toEqual(['contrast', 'contrast-dark', 'forest-night', 'linen', 'midnight-teal', 'sage', 'teal'])
+    expect(Object.values(themes).filter((t) => t.dark)).toHaveLength(3)
+  })
+  it('no theme uses red as its main action colour (reads as alarm in medical design)', () => {
+    for (const t of Object.values(themes)) {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(t.colors.accent.slice(i, i + 2), 16))
+      expect(r > g * 1.6 && r > b * 1.6, t.name).toBe(false)
+    }
   })
   it.each(Object.entries(themes))('%s passes WCAG contrast', (name, t) => {
     const failing = checkTheme(t.colors, name.startsWith('contrast') ? 7 : 4.5).filter((r) => !r.pass)

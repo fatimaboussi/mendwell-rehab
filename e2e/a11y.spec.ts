@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 const routes = ['/', '/journey', '/programmes', '/programmes/after-surgery', '/team', '/facilities', '/exercises', '/assessment', '/about', '/privacy', '/nope']
-const themes = ['calm', 'energetic', 'outdoor', 'gym', 'contrast', 'night', 'deep-water', 'graphite', 'heat-lamp', 'contrast-dark']
+const themes = ['sage', 'linen', 'teal', 'contrast', 'forest-night', 'midnight-teal', 'contrast-dark']
 
 for (const theme of themes) {
   test(`no WCAG A/AA violations in the ${theme} theme`, async ({ page }) => {

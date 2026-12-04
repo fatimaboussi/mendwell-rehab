@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { DesignSwitcher } from './DesignSwitcher'
+import { SmoothScroll, scrollToTop } from '../motion/SmoothScroll'
 import { Close, Mark, Menu, Phone } from './Icons'
 
 export const nav = [
@@ -14,10 +15,11 @@ export const nav = [
 export function Layout() {
   const { pathname } = useLocation()
   const [menu, setMenu] = useState(false)
-  useEffect(() => { window.scrollTo(0, 0); setMenu(false) }, [pathname])
+  useEffect(() => { scrollToTop(); setMenu(false) }, [pathname])
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <SmoothScroll />
       <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}
         className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-surface focus:px-4 focus:py-2.5 focus:font-semibold focus:shadow-pop">Skip to content</a>
 

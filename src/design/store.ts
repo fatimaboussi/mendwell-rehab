@@ -7,7 +7,7 @@ export type Motion = 'auto' | 'full' | 'reduced' | 'off'
 export type StoryStyle = 'scroll' | 'css' | 'chapters'
 export interface Design { theme: Theme; font: Font; size: Size; motion: Motion; story: StoryStyle }
 
-export const DEFAULT_DESIGN: Design = { theme: 'calm', font: 'a', size: 'm', motion: 'auto', story: 'scroll' }
+export const DEFAULT_DESIGN: Design = { theme: 'sage', font: 'a', size: 'm', motion: 'auto', story: 'scroll' }
 export const STORAGE_KEY = 'mendwell-design'
 
 const allowed: { [K in keyof Design]: readonly Design[K][] } = {
