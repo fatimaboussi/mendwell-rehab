@@ -25,25 +25,25 @@ export function Layout() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link to="/" className="press flex min-h-11 items-center gap-2.5 rounded-full pe-2">
             <Mark className="size-9" />
-            <span className="grid leading-none"><span className="font-display text-xl">Mendwell</span><span className="text-[0.6875rem] font-medium text-ink-muted">Rehabilitation Centre · demo</span></span>
+            <span className="grid leading-none"><span className="font-display text-xl">Mendwell</span><span className="whitespace-nowrap text-[0.6875rem] font-medium text-ink-muted">Rehabilitation Centre · demo</span></span>
           </Link>
-          <nav aria-label="Main" className="hidden lg:block">
+          <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex items-center gap-0.5">
               {nav.map((n) => (
-                <li key={n.to}><NavLink to={n.to} className={({ isActive }) => `inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] font-medium transition-colors duration-150 hover-fine:bg-wash ${isActive ? 'bg-wash text-ink' : 'text-ink-muted'}`}>{n.label}</NavLink></li>
+                <li key={n.to}><NavLink to={n.to} className={({ isActive }) => `inline-flex min-h-11 items-center rounded-full px-3.5 whitespace-nowrap text-[0.9375rem] font-medium transition-colors duration-150 hover-fine:bg-wash ${isActive ? 'bg-wash text-ink' : 'text-ink-muted'}`}>{n.label}</NavLink></li>
               ))}
             </ul>
           </nav>
           <div className="flex items-center gap-2">
-            <Link to="/assessment" className="press hidden min-h-11 items-center rounded-full bg-[var(--button-bg)] px-4 text-[0.9375rem] font-semibold text-[var(--button-fg)] hover-fine:bg-[var(--button-bg-hover)] sm:inline-flex">Request an assessment</Link>
+            <Link to="/assessment" className="press hidden min-h-11 items-center rounded-full bg-[var(--button-bg)] px-4 whitespace-nowrap text-[0.9375rem] font-semibold text-[var(--button-fg)] hover-fine:bg-[var(--button-bg-hover)] sm:inline-flex">Request an assessment</Link>
             <DesignSwitcher />
-            <button type="button" className="press inline-flex size-11 items-center justify-center rounded-full shadow-[0_0_0_1px_var(--line-strong)] lg:hidden" aria-expanded={menu} aria-controls="mobile-nav" onClick={() => setMenu((m) => !m)}>
+            <button type="button" className="press inline-flex size-11 items-center justify-center rounded-full shadow-[0_0_0_1px_var(--line-strong)] xl:hidden" aria-expanded={menu} aria-controls="mobile-nav" onClick={() => setMenu((m) => !m)}>
               {menu ? <Close className="size-5" /> : <Menu className="size-5" />}<span className="sr-only">{menu ? 'Close menu' : 'Open menu'}</span>
             </button>
           </div>
         </div>
         {menu && (
-          <nav id="mobile-nav" aria-label="Main" className="border-t border-line px-4 pb-4 lg:hidden">
+          <nav id="mobile-nav" aria-label="Main" className="border-t border-line px-4 pb-4 xl:hidden">
             <ul className="grid gap-1 pt-2">
               {[...nav, { to: '/assessment', label: 'Request an assessment' }].map((n) => (
                 <li key={n.to}><NavLink to={n.to} className={({ isActive }) => `flex min-h-12 items-center rounded-[14px] px-3 text-base font-medium ${isActive ? 'bg-wash' : ''}`}>{n.label}</NavLink></li>

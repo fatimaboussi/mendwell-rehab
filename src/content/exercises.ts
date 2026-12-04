@@ -5,7 +5,7 @@ export const exerciseSafety = 'Example movement. Only do exercises your own ther
 
 // Steps paraphrased from NHS Live Well exercise pages.
 export const exercises: Exercise[] = [
-  { slug: 'sit-to-stand', name: 'Sit-to-stand', position: 'Sitting', helps: 'Leg strength for getting up from a chair', reps: '5 slow repetitions', poses: ['sit', 'sit-lean', 'stand', 'sit-lean'], source: src.strength,
+  { slug: 'sit-to-stand', name: 'Sit-to-stand', position: 'Sitting', helps: 'Leg strength for getting up from a chair', reps: '5 slow repetitions', poses: ['sit', 'sit-lean', 'stand-chair', 'sit-lean'], source: src.strength,
     steps: ['Sit near the front of a sturdy chair, feet hip-width apart, leaning forward slightly.', 'Stand up slowly using your legs rather than your arms, looking ahead.', 'Stand tall, then lower yourself back down slowly.'] },
   { slug: 'hip-marching', name: 'Hip marching', position: 'Sitting', helps: 'Hip and thigh strength and flexibility', reps: '5 lifts each leg', poses: ['sit', 'sit-march', 'sit'], source: src.sitting,
     steps: ['Sit upright without leaning back, holding the sides of the chair.', 'Lift one knee as far as feels comfortable, then put the foot down with control.', 'Swap legs.'] },
